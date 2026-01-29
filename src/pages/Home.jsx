@@ -1,12 +1,14 @@
 import { Grid, Paper, Typography, Box } from '@mui/material';
 
+
 export default function Home() {
   return (
+    
     <Box>
-      <Typography variant="h4" gutterBottom>
+      <Typography variant="h1" sx={{fontSize:'5rem', fontWeight :700}} gutterBottom  >
         Dashboard
       </Typography>
-      <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
+      <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
   This dashboard provides a high-level overview of system activity and key
   performance indicators. It is designed to help administrators quickly
   understand usage trends, monitor growth, and identify areas that require
@@ -18,7 +20,7 @@ export default function Home() {
         {/* CARD 1 */}
         <Grid item xs={12} md={4}>
           <Paper elevation={2} sx={{ p: 3 }}>
-            <Typography variant="subtitle2" color="text.secondary">
+            <Typography variant="outlined" color="text.secondary">
               Total Users
             </Typography>
             <Typography variant="h4">
@@ -30,7 +32,7 @@ export default function Home() {
         {/* CARD 2 */}
         <Grid item xs={12} md={4}>
           <Paper elevation={2} sx={{ p: 3 }}>
-            <Typography variant="subtitle2" color="text.secondary">
+            <Typography variant="outlined" color="text.secondary">
               Revenue
             </Typography>
             <Typography variant="h4">
@@ -42,7 +44,7 @@ export default function Home() {
         {/* CARD 3 */}
         <Grid item xs={12} md={4}>
           <Paper elevation={2} sx={{ p: 3 }}>
-            <Typography variant="subtitle2" color="text.secondary">
+            <Typography variant="outlined" color="text.secondary">
               Active Sessions
             </Typography>
             <Typography variant="h4">

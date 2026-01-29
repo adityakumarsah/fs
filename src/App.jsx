@@ -10,40 +10,95 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Settings from './pages/Settings';
 
-export default function App() {
-  const theme = createTheme({
-    palette: {
-      mode: 'dark',
-      background: {
-        default: '#0f172a',
-        paper: '#111827',
-      },
-      primary: {
-        main: '#6366f1',
-      },
-      secondary: {
-        main: '#22d3ee',
-      },
-      text: {
-        primary: '#e5e7eb',
-        secondary: '#94a3b8',
-      },
+//yaha daliyo wapas
+const theme = createTheme({
+  palette: {
+    mode: 'dark',
+    text: {
+      primary: 'rgba(255, 255, 255, 0.87)',
     },
-    shape: {
-      borderRadius: 16,
+    background: {
+      default: '#242424',
+      paper: '#1a1a1a',
     },
-    typography: {
-      fontFamily: 'Inter, Roboto, Arial, sans-serif',
+    primary: {
+      main: '#646cff',
     },
-  });
+  },
 
+  typography: {
+    fontFamily: 'Inter, system-ui, Avenir, Helvetica, Arial, sans-serif',
+    fontWeightRegular: 400,
+    h1: {
+      fontSize: '3.2em',
+      lineHeight: 1.1,
+    },
+    button: {
+      fontWeight: 500,
+      textTransform: 'none',
+    },
+  },
+
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        ':root': {
+          lineHeight: 1.5,
+          fontWeight: 400,
+          fontSynthesis: 'none',
+          textRendering: 'optimizeLegibility',
+          WebkitFontSmoothing: 'antialiased',
+          MozOsxFontSmoothing: 'grayscale',
+        },
+        body: {
+          margin: 0,
+          minWidth: 320,
+          minHeight: '100vh',
+          display: 'flex',
+          placeItems: 'center',
+        },
+        a: {
+          fontWeight: 500,
+          color: '#646cff',
+          textDecoration: 'inherit',
+        },
+        'a:hover': {
+          color: '#535bf2',
+        },
+      },
+    },
+
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: 8,
+          border: '1px solid transparent',
+          padding: '0.6em 1.2em',
+          fontSize: '1em',
+          fontWeight: 500,
+          fontFamily: 'inherit',
+          backgroundColor: '#1a1a1a',
+          cursor: 'pointer',
+          transition: 'border-color 0.25s',
+        },
+        rootHover: {
+          borderColor: '#646cff',
+        },
+      },
+    },
+  },
+});
+
+export default function App() {
   return (
+    //theme proovider+ cssbaseline tag yaha 
     <ThemeProvider theme={theme}>
       <CssBaseline />
 
       <BrowserRouter>
         <Sidenav />
 
+        {/* paste box here */}
         <Box
           component="main"
           sx={{
@@ -63,6 +118,8 @@ export default function App() {
           </Routes>
         </Box>
       </BrowserRouter>
+
+      {/* themeprovider closing yaha */}
     </ThemeProvider>
   );
 }
